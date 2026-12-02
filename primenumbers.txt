@@ -1,0 +1,88 @@
+
+First, one point on the five-versus-three coincidence. For the integral-q_LP classes it is partly definitional, because at N = q_LP the budget b is 0, so the level-N problem is the tight-family problem. The informative cases are the four classes with fractional q_LP, where the budget-N problem has relaxed constraints. I’ll check how the coincidence behaves there, and I’ll start on the counting cases by looking at the structure of the allowed masks.
+
+I accidentally filtered out the bound line in that last run. Re-running the capacity-counting bound (and the LP relaxation of the core problem), because it matters here.
+
+I found short arithmetic proofs for most of the counting cases, but not for all of them. Details are in counting_certs_log.txt. I did not run a Chvátal–Gomory search. The size and parity arguments below made it unnecessary for most levels. For the one level where it would be needed, I haven’t done it.
+
+What closes
+At an exact-once level every forced event is covered exactly once, so the chosen masks’ sizes sum to 18. Capacities and overlaps then limit which large masks can appear together.
+
+193193, N = 7.
+The masks of size ≥ 3 are five size-4 masks: three of prime 7 and two of prime 13.
+Two masks of the same prime cannot both be chosen. Every 7-versus-13 pair overlaps on a forced event (6 of 6 pairs), so at most one size-4 mask is usable.
+All other allowed masks have size 2, so 18 = 4a + 2b with a ≤ 1 forces at least 8 masks. That rules out 7, so q_DP ≥ 8.
+The bound is tight, because the tight-family minimum is 8.
+177177, N = 8.
+The only masks of size ≥ 3 are two size-5 masks of the same prime 11, so at most one can be used.
+Every other allowed mask has size 2, so 18 = 5a + 2b with a ≤ 1.
+a = 1 gives 13 for the twos, which is odd, so a = 0 and b = 9. Any exact cover has 9 masks, so q_DP ≥ 9. This is a parity argument.
+379379, N = 7.
+The large masks have size 5 (prime 7) and size 3 (prime 13). Same-prime pairs are excluded, and every 7-versus-13 pair overlaps (8 of 8).
+One large mask would leave 13 or 15 events for size-2 masks, both odd. So an exact cover needs 9 masks, which rules out 7 and gives q_DP ≥ 8.
+What does not close
+
+379379 at N = 8. This level has budget 1 and no forced events, so nothing is exact-once. The obstruction needs only the capacities of primes 7 and 13, with a 14-event core.
+A plain counting bound does not work: the best total is 20, against the 14 events to cover.
+The LP relaxation of the core problem equals 7, below 8, so the obstruction is genuinely integral and invisible to LP duality.
+A short proof would need a rank-2 or parity-type cut, and I haven’t found one. This is the only level among the eight classes where I have no human-checkable argument.
+q_DP = 9 for 379379 still stands, but only through the exhaustive DP and the independent search.
+Updated status of the eight gap classes
+
+Short, human-checkable lower bounds: all except 379379.
+The mechanisms split into three kinds: odd cycle (113113), capacity plus overlap (119119, 173173, 179179, 799799), and size/parity (177177, 193193, and 379379 at N = 7).
+The first group has size-independent obstructions. The second needs the number of masks.
+On the five-versus-three coincidence
+For integral q_LP at N = q_LP, the budget is 0, so the level-N problem is the tight-family problem. The equivalence “size-independent core ⇔ tight-family infeasible” is therefore definitional for 113113, 119119, 193193 and 379379.
+
+The informative cases are the four fractional classes (173173, 177177, 179179, 799799), where the budget-1/2 problem relaxes the tight-family problem. The correspondence holds in all four. That is a small sample, so I would not claim it generalises.
+
+Corrections to the document
+
+It suggested starting with multipliers on the capacity rows or the core events. The proofs that worked use neither. They use the sizes of the allowed masks together with parity and the pairwise-conflict structure.
+The proposed rank computations (forced-event incidence rank, nullspace, minimum dependence support) are not done. The arithmetic certificates are simpler and already explain the three counting cases.
+Caveat on scope
+All of these certificates sit inside the certified allowed-mask and forced-event system, which comes from the exact duals. They do not directly exhibit infeasibility of the unrestricted covering problem. The link to q_DP goes through the budget test, as before.
+
+The natural next step is to ask whether the size-and-parity pattern predicts q_DP across the other families, for example by computing, for every feasible word, the multiset of allowed-mask sizes and the exact-cover sizes. I haven’t run that. It would only be informative if it also correctly predicts the classes with gap 0.
+
+
+This is a useful correction to the Stage C5 interpretation. In particular, the four fractional cases are the meaningful test of the five-versus-three correspondence, and the fact that all four preserve it is interesting, although not yet strong enough to support a general principle. I think the new
+
+PASTED
+Two things will run in parallel. First, a background census of q_LP versus q_DP over every rotation-class representative of the 4,049 feasible words. This is the real predictive test of the s_min = 0 ⇒ gap-0 pattern, which so far rests on 21 classes only. Second, the 379379 N = 8 branch analysis.
+
+The census took 35 seconds and covers all 689 rotation classes. Analysing it now.
+
+Now the 379379 N = 8 branch analysis, covering the four exceptional-prime selections you suggested.
+
+
+The 21 verified cases reveal a useful separation: **the cost of rounding the LP bound** is different from **the additional cost imposed by the integer covering constraints**. ## 1. Split the integrality gap into two parts For each class, define \[ \delta=q_{\rm DP}-q_{\rm LP}, \qquad \epsilon=q_{
+
+PASTED
+stageC6 log
+TXT
+Continue
+
+Claude’s response was interrupted.
+
+The comparison between **193193 and 379379 at \(N=7\)** gives us a particularly useful experiment: both have the same LP optimum, the same core size, and the same exceptional-prime capacity set, but their integer optima differ. That lets us isolate what the core size and LP bound do *not* explain.
+
+PASTED
+Gap census
+Code
+·JSON
+Paused: Your free usage returns at 11:00 PM. Continue then.
+
+
+You are out of free messages until 11:00 PM
+
+# Audit Status Report ## Length-6 cyclic-word exceptional-prime support problem **Status date:** 2 December 2026 **Scope:** Cyclic words of length 6 over the alphabet \(\{1,3,7,9\}\), considered up to rotation. **Purpose of this report:** State the mathematical objective, identify what has been
+
+PASTED
+
+This is what I have.  Partly your work.  Audit it and try to finish it in some meaningful way.   Improve even the scope if you fell it can be done.
+
+
+
+Claude is AI and can make mistakes.
